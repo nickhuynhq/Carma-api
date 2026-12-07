@@ -15,22 +15,23 @@ router.get("/", authorize, async (req, res) => {
             // check if User has any cars in Vehicle List
             if (data.length === 0){
                 knex
+                    .select("name", "dob", "email", "gender", "province", "city", "commute_distance", "commute_days")
                     .from("users")
                     .where("user_id", "=", req.userId)
                     .then(data => {
                         res.status(200).json(data);
                     })
                     .catch(error => {
-                        res.status(500).json({error});
-                        console.log(error)
+                        console.error(error);
+                        res.status(500).json({ error: "Something went wrong" });
                     })
             } else {
                 res.status(200).json(data);
             }
         })
         .catch(error => {
-            res.status(500).json({error});
-            console.log(error)
+            console.error(error);
+            res.status(500).json({ error: "Something went wrong" });
         })
 });
 
@@ -44,8 +45,8 @@ router.post("/add", authorize, async (req, res) => {
             res.status(200).json(response);
         })
         .catch(error => {
-            res.status(500).json({error});
-            console.log(error)
+            console.error(error);
+            res.status(500).json({ error: "Something went wrong" });
         })
 });
 
@@ -59,8 +60,8 @@ router.delete("/delete", authorize, async (req, res) => {
             res.status(200).json(response);
         })
         .catch(error => {
-            res.status(500).json({error});
-            console.log(error)
+            console.error(error);
+            res.status(500).json({ error: "Something went wrong" });
         })
 });
 

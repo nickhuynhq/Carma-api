@@ -11,7 +11,8 @@ router.get("/", async (req, res) => {
             res.json(carData);
         })
         .catch(error => {
-            res.status(500).json({error});
+            console.error(error);
+            res.status(500).json({ error: "Something went wrong" });
         })
 });
 
@@ -27,7 +28,8 @@ router.get("/search", async (req, res) => {
             res.json(carData);
         })
         .catch(error => {
-            res.status(500).json({error});
+            console.error(error);
+            res.status(500).json({ error: "Something went wrong" });
         })
 });
 
@@ -41,7 +43,8 @@ router.get("/searchType", async (req, res) => {
             res.json(carData);
         })
         .catch(error => {
-            res.status(500).json({error});
+            console.error(error);
+            res.status(500).json({ error: "Something went wrong" });
         })
 });
 
@@ -54,7 +57,8 @@ router.get("/:carId", async (req, res) => {
             res.json(carData);
         })
         .catch(error => {
-            res.status(500).json({error});
+            console.error(error);
+            res.status(500).json({ error: "Something went wrong" });
         })
 });
 
