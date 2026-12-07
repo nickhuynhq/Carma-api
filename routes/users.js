@@ -4,32 +4,7 @@ const router = express.Router();
 const knex = require("knex")(require("../knexfile"));
 const authorize = require("../functions.js");
 const bcrypt = require("bcrypt");
-require("dotenv").config();
-
-router.get("/", authorize, async (req, res) => {
-  knex
-    .select("*")
-    .from("users")
-    .then((userData) => {
-      res.staus(200), json(userData);
-    })
-    .catch((error) => {
-      res.status(500).json({ error });
-    });
-});
-
-router.get("/:userId", authorize, async (req, res) => {
-  knex
-    .select("*")
-    .from("users")
-    .where("id", "=", req.params.userId)
-    .then((userData) => {
-      res.json(userData);
-    })
-    .catch((error) => {
-      res.status(500).json({ error });
-    });
-});
+require("dotenv").config({ quiet: true });
 
 router.post("/register", async (req, res) => {
   // Use bcrypt to hash password before storing in database
@@ -63,12 +38,14 @@ router.post("/register", async (req, res) => {
                   res.status(200).json({ message: "Successfully logged in" });
                 })
                 .catch((error) => {
-                  res.status(500).json({ error });
+                  console.error(error);
+                  res.status(500).json({ error: "Something went wrong" });
                 });
             }
           });
       } else {
-        return res.status(500).json({ Message: err });
+        console.error(err);
+        return res.status(500).json({ error: "Something went wrong" });
       }
     });
   });
@@ -127,7 +104,8 @@ router.put("/edit", authorize, async (req, res) => {
       res.status(404).json({ message: "Record not found" });
     }
   } catch (err) {
-    res.status(500).json({ err });
+    console.error(err);
+    res.status(500).json({ error: "Something went wrong" });
   }
 });
 

@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 
 module.exports = authorize = (req, res, next) => {
     const bearerTokenString = req.headers.authorization;
